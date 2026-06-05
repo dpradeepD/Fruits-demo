@@ -61,11 +61,12 @@ async def detect_objects(file: UploadFile = File(...)):
             "confidence": CONFIDENCE,
             "overlap": OVERLAP
         }
-        # Roboflow API natively accepts raw image bytes
+        # Roboflow API natively accepts base64 encoded images
+        b64_image = base64.b64encode(contents).decode("ascii")
         response = requests.post(
             ROBOFLOW_URL,
             params=params,
-            data=contents,
+            data=b64_image,
             headers={"Content-Type": "application/x-www-form-urlencoded"}
         )
         
